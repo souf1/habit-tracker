@@ -1,56 +1,44 @@
-# Welcome to your Expo app 👋
+# Habit Tracker
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A small habit-tracking app built with Expo + React Native, designed around a deliberate
+app-design framework rather than a plain CRUD list:
 
-## Get started
+- **Core function** — create habits and track them daily.
+- **Core loop** — log progress → get an immediate reward: haptic feedback, an animated
+  burst, and a chime, scaled up when you fully complete a day's target.
+- **Habit variety** — two kinds of habit: a once-a-day check-off, and a volume-based
+  habit you log multiple times a day (e.g. "drink water x4").
+- **Accessory feature** — challenges: commit a habit to a 3/7/14-day run and see your
+  consistency laid out day by day, with a recap once it ends.
+- **Surface area** — 7 screens total: Today, Habits, and Challenges tabs, plus
+  onboarding, an add/edit habit modal, a habit detail view, and settings.
+- **Retention hook** — a once-a-day local reminder notification, configurable in Settings.
 
-1. Install dependencies
-
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## Getting started
 
 ```bash
-npm run reset-project
+npm install
+npm start          # scan the QR with Expo Go, or press i / a / w
+npm run ios        # start and open in the iOS simulator
+npm run android    # start and open in the Android emulator
+npm run web        # start and open in the browser
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+> On some machines `npm`/`npx` can fail with an `EACCES` cache error — prefix the
+> command with `npm_config_cache=/tmp/npm-cache-workaround` if that happens.
 
-### Other setup steps
+## Tech stack
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+- [Expo](https://expo.dev) SDK 57 + React Native, with [expo-router](https://docs.expo.dev/router/introduction/) for file-based routing
+- `expo-haptics`, `expo-audio`, and `expo-notifications` power the core loop and the retention hook
+- `react-native-reanimated` drives the reward burst animation
+- Local persistence via `@react-native-async-storage/async-storage` — no backend
 
-## Learn more
+## Project structure
 
-To learn more about developing your project with Expo, look at the following resources:
+See [CLAUDE.md](CLAUDE.md) for a full architecture walkthrough (screens, state
+management, and the domain model behind habits and challenges).
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## Testing
 
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+There is no test suite configured in this project.
